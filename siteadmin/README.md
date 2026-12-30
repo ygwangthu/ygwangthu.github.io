@@ -24,3 +24,11 @@
 ## 自动化访问
 
 在服务器 /etc/systemd/system/homepage.service.d/automation.conf 的 [Service] 下设置 Environment="HOMEPAGE_AUTOMATED_IPS=地址1 地址2"，填写以空格分隔的完整 IP 地址。修改后执行 systemctl daemon-reload 和 systemctl restart homepage。Traffic 读取历史及实时日志时，将名单内地址和已识别的爬虫统一归入自动化请求，不重复计数。原始日志不变。
+
+
+## 浏览与点击统计
+
+- 首页通过同源 POST /navigation/ 上报 open 和五个导航标签，不发送 Cookie 或持久访客标识。Nginx 只将白名单事件、时间和 IP 写入 signals.log。2026-12-30 21:20 前只有请求数据。历史资源匹配信号已从原始日志一次性补入。
+- 请求转化率基于首页请求和 30 分钟内三个独立栏目请求。点击率基于运行页面脚本后 30 分钟内点击 News、Publications、People 或 Contact 的 IP。两者按时段去重，不能互相替代。
+- 面板仅读取最近 30 个北京时间自然日的明细。views.log、signals.log 和 requests.log 由 logrotate 按天轮转，最多保留 30 份，maxage 29。原始日志按批次到期，和面板的自然日边界可能相差一个轮转周期。
+- 服务启动和北京时间 00:10 补齐已结束的自然日，在 /var/lib/homepage/daily.json 保留纯数字汇总。不要用空文件覆盖此文件，备份时一并保存。月度按 IP 日相加，不能跨日去重。首日 2026-12-20 只有部分时段。

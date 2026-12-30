@@ -81,7 +81,15 @@
     window.scrollTo(0, 0);
   }
   document.getElementById('curdate').textContent = new Date().getFullYear();
+  // Only send the navigation label. No cookies, page URL or persistent ID.
+  function record(section) {
+    fetch('/navigation/' + section, {
+      method: 'POST', credentials: 'omit', referrerPolicy: 'origin', keepalive: true
+    }).catch(() => {});
+  }
+  record('open');
   links.forEach(a => a.addEventListener('click', e => {
+    if (e.isTrusted) record(a.hash.slice(1));
     if (a.hash === location.hash) {e.preventDefault(); show();}
   }));
   addEventListener('hashchange', show);

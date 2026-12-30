@@ -275,6 +275,7 @@ func main() {
 	if e = publishPeople(all); e != nil {
 		log.Fatal(e)
 	}
+	go archiveDaily()
 	path := "/run/homepage/admin.sock"
 	os.Remove(path)
 	l, e := net.Listen("unix", path)

@@ -43,6 +43,10 @@ button:hover,.step:hover{background:#edf2ff;color:#214dd9;text-decoration:none}
 th{background:#f5f8fc}
 @media(max-width:920px){.geo{grid-template-columns:1fr}#places{flex:auto;height:190px}.metrics{grid-template-columns:1fr 1fr}header nav{margin-left:0}header small{width:100%}}
 @media(max-width:600px){.metrics,.geo{gap:8px}.metrics>div,.box,section{padding:12px;border-radius:12px}.tabs a{padding:5px 10px}.metrics b{font-size:22px}.metrics small{font-size:12px}.controls{width:100%}.tabs{flex-basis:100%;justify-content:space-between}#map{aspect-ratio:1.7}.mapbar button{padding:4px 6px}.filter h2{width:100%}.filter input{flex:1;width:140px}header{gap:8px}.period{margin-top:16px}.ranking{display:block}}
+ .metrics.engage{grid-template-columns:repeat(3,minmax(0,1fr))}
+.engage>div:first-child b{color:#ab570b}.engage>div:nth-child(2) b{color:#007f5b}.engage>div:last-child b{color:#2454eb}
+.behavior{padding:15px 20px;margin:0 0 14px}.behavior summary{cursor:pointer;color:#2454eb}.behavior .line{gap:10px 22px}.behavior details{margin-top:9px}.behavior p{font-size:14px;margin:8px 0}
+@media(max-width:700px){.metrics.engage{grid-template-columns:1fr}.engage>div{display:grid;grid-template-columns:1fr auto;align-items:center}.engage small{grid-column:1/-1}.behavior{padding:12px}}
 </style>
 <header><b><span>Yangang</span> Wang</b><strong>{{if .People}}人员管理{{else}}网站流量{{end}}</strong><nav><a href="/traffic/">访问统计</a><a href="?kind=news#content">写新闻</a><a href="?kind=publication#content">添加论文</a><a href="?kind=people">人员管理</a><a href="/" target="_blank">查看主页 ↗</a></nav>{{with .Report}}<small>北京时间 {{.Updated}} 更新</small>{{end}}</header>
 {{with .Report}}
@@ -68,7 +72,28 @@ th{background:#f5f8fc}
 <div>页面和 PDF 下行流量<b>{{.Volume}}</b><small>不含图片、字体等资源</small></div>
 <div>已排除的自动化请求<b>{{count .Bots}}</b><small>浏览器特征 {{count .Signature}} · 其他 {{count .OtherBots}}</small></div>
 </div>
-{{if and .First (lt .Start .First)}}<div class="notice">最早记录始于 {{.First}}，此前的访问未计入。</div>{{end}}
+<div class="metrics engage">
+<div>疑似自动化访问<b>{{count .Suspect}}</b><small>仅请求首页的 IP · 另有 {{count .Unknown}} 个待判断</small></div>
+<div>有效浏览 IP<b>{{count .Effective}}</b><small>其中 {{count .ActiveHome}} 个访问过首页</small></div>
+<div>栏目访问转化率<b>{{.Rate .Converted}}</b><small>{{count .Converted}} / {{count .Home}} 个首页 IP · 30 分钟内</small></div>
+</div>
+<div class="box behavior">
+<div class="line"><strong>栏目访问转化</strong><span>News {{count .News}} · {{.Rate .News}}</span><span>Publications {{count .Papers}} · {{.Rate .Papers}}</span><span>People {{count .People}} · {{.Rate .People}}</span></div>
+{{if ge .End "2026-12-30"}}<div class="line"><strong>导航点击 {{count .Total}} 次</strong><span>About {{count .About}}</span><span>News {{count .NewsClicks}}</span><span>Publications {{count .PaperClicks}}</span><span>People {{count .PeopleClicks}}</span><span>Contact {{count .Contact}}</span></div>
+<div class="line"><strong>导航点击率 {{.ClickRate}}</strong><span>{{.ClickIPs}} / {{.OpenIPs}} 个运行首页脚本的 IP 在 30 分钟内点击过其他栏目</span></div>
+<small>点击从 2026-12-30 21:20 开始记录。次数含重复点击，点击率按 IP 去重，含 Contact，不含 About。</small>{{else}}<small>此时段尚未采集点击数据。</small>{{end}}
+<details><summary>统计口径</summary>
+<p>已排除已知自动化请求。其余按所选时段和 IP 判断，疑似项仍包含在原始访客数中。只请求首页、等满两分钟也没有图片或静态资源、页面运行或点击记录的 IP 列为疑似。缓存、脚本拦截也可能造成误判。缺少匹配日志或尚未等满的列为待判断。</p>
+<p>有效浏览指有首页资源、页面运行、导航点击、其他页面访问或首页及 PDF 请求的 IP，不代表真人。只下载 PDF 的 IP 不计入。资源匹配窗口为首页请求前 2 秒至后 120 秒。</p>
+<p>转化率按同一 IP 在所选时段请求首页后 30 分钟内请求任一栏目的 IP 数计算，分母为所有首页 IP。各栏目可重叠，总数去重。直接打开栏目链接也可能计入。Contact 内嵌在首页，只计点击。点击按浏览器实际发出的事件计次，缓存、重复点击及脚本拦截会使两种统计不同。</p></details>
+<details {{if lt .Start .Cutoff}}open{{end}}><summary>历史汇总 · 按月查看每日数据</summary>
+<p>仅含已归档日期。月度 IP 按每日去重后相加，单位为 IP 日，转化率按各日分子与分母合计计算。点击上线前的日期以 — 表示。</p>
+{{range .History}}<details><summary>{{.Name}} · {{len .Days}} 天 · 有效 {{count .Effective}} IP 日 · 转化 {{.Conversion}} · 疑似 {{count .Suspect}} IP 日 · 点击 {{if lt (index .Days 0).Date "2026-12-30"}}—{{else}}{{count .Total}}{{end}}</summary>
+{{if ge (index .Days 0).Date "2026-12-30"}}<p>导航点击率 {{.ClickRate}}　点击合计　About {{.About}}　News {{.NewsClicks}}　Publications {{.PaperClicks}}　People {{.PeopleClicks}}　Contact {{.Contact}}</p>{{end}}<div class="scroll"><table><thead><tr><th>日期</th><th>访客 IP</th><th>页面</th><th>PDF</th><th>已排除请求</th><th>疑似 IP</th><th>有效 IP</th><th>栏目转化</th><th>导航点击率</th><th>About</th><th>News</th><th>Publications</th><th>People</th><th>Contact</th></tr></thead><tbody>
+{{range .Days}}<tr><td>{{.Date}}</td><td>{{.Unique}}</td><td>{{.Views}}</td><td>{{.Downloads}}</td><td>{{.Bots}}</td><td>{{.Suspect}}</td><td>{{.Effective}}</td><td>{{.Converted}} / {{.Home}} · {{.Conversion}}</td>{{if lt .Date "2026-12-30"}}<td colspan="6">—</td>{{else}}<td>{{.ClickRate}}</td><td>{{.About}}</td><td>{{.NewsClicks}}</td><td>{{.PaperClicks}}</td><td>{{.PeopleClicks}}</td><td>{{.Contact}}</td>{{end}}</tr>{{end}}
+</tbody></table></div></details>{{else}}暂无已归档数据{{end}}</details></div>
+{{if lt .Start .Cutoff}}<div class="notice">明细和上方指标仅覆盖 {{.Cutoff}} 起的最近 30 天。更早日期请展开历史汇总。</div>{{end}}
+{{if and .First (lt .Start .First)}}<div class="notice">现有明细文件始于 {{.First}}，此前的访问未计入。</div>{{end}}
 <div class="geo"><div class="box">
 <div class="mapbar"><strong>地区分布</strong><button id="world">全球</button><button id="asia">东亚</button><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button></div>
 <svg id="map" viewBox="0 0 360 180" role="img" aria-label="访问来源地图，可拖动及缩放"></svg>
@@ -78,8 +103,8 @@ th{background:#f5f8fc}
 </div>
 <script defer src="/traffic/map.js"></script>
 <section><form class="filter"><h2>访问明细</h2><input type="hidden" name="days" value="{{.Period}}"><input type="hidden" name="date" value="{{.Date}}"><input name="ip" placeholder="筛选 IP 或地区" value="{{.Search}}"><button>查询</button>{{if .Search}}<a href="?days={{.Period}}&amp;date={{.Date}}">清除</a>{{end}}</form>
-<div class="scroll"><table><thead><tr><th>最近访问 · 北京时间</th><th>IP 地址</th><th>估计地区</th><th>页面</th><th>PDF</th><th>最近路径</th></tr></thead><tbody>
-{{range .Rows}}<tr><td>{{.Last}}</td><td>{{.IP}}</td><td>{{.Place}}</td><td>{{.Views}}</td><td>{{.Downloads}}</td><td>{{.Path}}</td></tr>{{else}}<tr><td colspan="6">暂无匹配的访问记录</td></tr>{{end}}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>最近访问 · 北京时间</th><th>IP 地址</th><th>估计地区</th><th>页面</th><th>PDF</th><th>访问特征</th><th>最近路径</th></tr></thead><tbody>
+{{range .Rows}}<tr><td>{{.Last}}</td><td>{{.IP}}</td><td>{{.Place}}</td><td>{{.Views}}</td><td>{{.Downloads}}</td><td>{{.Activity}}</td><td>{{.Path}}</td></tr>{{else}}<tr><td colspan="7">暂无匹配的访问记录</td></tr>{{end}}</tbody></table></div>
 <small>筛选只影响地图、排名和明细。底图来自 Natural Earth，IP 位置为估计值。明细最多显示最近 500 个匹配 IP。含模块加载，IP 数不等于人数。{{if .DB}}<a href="https://db-ip.com" rel="noreferrer">IP Geolocation by DB-IP</a> · {{.DB}}{{else}}离线地址库未加载{{end}}</small></section>{{end}}
 {{with .People}}
 <section id="person">

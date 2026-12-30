@@ -45,6 +45,9 @@ install -m644 teaser.jpg "$web/papers/aaai2027-tokenhoi/"
 install -d -g homeweb -m750 /var/log/homepage
 touch /var/log/homepage/requests.log
 chmod 600 /var/log/homepage/requests.log
+touch /var/log/homepage/signals.log
+chown root:homeweb /var/log/homepage/signals.log
+chmod 640 /var/log/homepage/signals.log
 touch /var/log/homepage/views.log
 chown root:homeweb /var/log/homepage/views.log
 chmod 640 /var/log/homepage/views.log
@@ -73,9 +76,10 @@ nginx -t
 systemctl reload nginx
 trap - ERR
 cat >/etc/logrotate.d/homepage <<'EOF'
-/var/log/homepage/views.log {
+/var/log/homepage/views.log /var/log/homepage/signals.log {
  daily
  rotate 30
+ maxage 29
  nocompress
  missingok
  create 0640 root homeweb
@@ -86,6 +90,7 @@ cat >/etc/logrotate.d/homepage <<'EOF'
 /var/log/homepage/requests.log {
  daily
  rotate 30
+ maxage 29
  compress
  delaycompress
  missingok

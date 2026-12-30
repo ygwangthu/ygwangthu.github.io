@@ -16,6 +16,8 @@ import (
 )
 
 type Row struct {
+	Activity              string
+	events                []visit
 	IP, Place, Last, Path string
 	Views, Downloads      int
 }
@@ -25,6 +27,9 @@ type Spot struct {
 	IPs, Views, Downloads int
 }
 type Report struct {
+	Cutoff string
+	Engagement
+	asOf                                                        int64
 	Period, Date, Today, Start, End, Prev, Next, Updated, First string
 	Bytes                                                       int64
 	Signature, OtherBots                                        int
@@ -105,7 +110,7 @@ func dateRange(period, date string, now time.Time) *Report {
 		start = anchor.AddDate(0, 0, 1-days)
 		prev, next = anchor.AddDate(0, 0, -days), anchor.AddDate(0, 0, days)
 	}
-	d := &Report{Period: period, Date: anchor.Format(dateFormat), Today: today, Start: start.Format(dateFormat), End: end.Format(dateFormat), Prev: prev.Format(dateFormat), Updated: now.Format("2006-01-02 15:04")}
+	d := &Report{Cutoff: now.AddDate(0, 0, -29).Format(dateFormat), asOf: now.Unix(), Period: period, Date: anchor.Format(dateFormat), Today: today, Start: start.Format(dateFormat), End: end.Format(dateFormat), Prev: prev.Format(dateFormat), Updated: now.Format("2006-01-02 15:04")}
 	if d.End < today {
 		d.Next = next.Format(dateFormat)
 		if d.Next > today {
@@ -134,7 +139,9 @@ func (d *Report) Volume() string {
 }
 
 func report(period, search, date string) *Report {
-	return aggregate(dateRange(period, date, time.Now()), search, "/var/log/homepage/views.log*", "/opt/homepage/city.mmdb", "/var/lib/homepage/legacy-automation.tsv")
+	d := aggregate(dateRange(period, date, time.Now()), search, "/var/log/homepage/views.log*", "/opt/homepage/city.mmdb", "/var/lib/homepage/legacy-automation.tsv")
+	d.History = history()
+	return d
 }
 func aggregate(d *Report, search, pattern, cityDB, archive string) *Report {
 	d.Search = search
@@ -172,7 +179,7 @@ func aggregate(d *Report, search, pattern, cityDB, archive string) *Report {
 			if d.First == "" || day < d.First {
 				d.First = day
 			}
-			if day < d.Start || day > d.End {
+			if day < d.Start || day > d.End || day < d.Cutoff {
 				continue
 			}
 			if v[5] == "2" || (v[2] == "/index.html" && legacy[v[0]+"\t"+v[1]]) {
@@ -193,6 +200,9 @@ func aggregate(d *Report, search, pattern, cityDB, archive string) *Report {
 				row = &Row{IP: v[1]}
 				rows[v[1]] = row
 			}
+			if stamp, err := time.Parse(time.RFC3339, v[0]); err == nil {
+				row.events = append(row.events, visit{stamp.Unix(), v[2]})
+			}
 			if strings.HasSuffix(strings.ToLower(v[2]), ".pdf") {
 				row.Downloads++
 				d.Downloads++
@@ -208,6 +218,7 @@ func aggregate(d *Report, search, pattern, cityDB, archive string) *Report {
 		file.Close()
 	}
 	d.Unique = len(rows)
+	d.analyze(rows, filepath.Join(filepath.Dir(pattern), "signals.log*"), automated)
 	places := make(map[string]*Spot)
 	for _, r := range rows {
 		label, point := locate(db, r.IP)
