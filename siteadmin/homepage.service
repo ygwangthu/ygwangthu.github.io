@@ -1,0 +1,22 @@
+[Unit]
+Description=Personal homepage editor and traffic
+After=local-fs.target
+[Service]
+User=homeweb
+Group=homeweb
+UMask=0077
+RuntimeDirectory=homepage
+RuntimeDirectoryMode=0700
+WorkingDirectory=/var/lib/homepage
+ExecStart=/opt/homepage/admin
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/homepage /run/homepage
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+RestrictAddressFamilies=AF_UNIX
+MemoryMax=320M
+[Install]
+WantedBy=multi-user.target

@@ -358,3 +358,204 @@ body.is-preload #wrapper {
 		margin-left: 0.5em;
 	}
 }
+
+/* Homepage layout for narrow windows and touch tablets. */
+@media (max-width: 1100px), (max-width: 1366px) and (pointer: coarse) {
+	body.homepage {
+		margin: 0;
+		font-size: clamp(1.3125rem, calc(1.1875rem + 0.75vw), 1.5rem);
+		line-height: 1.5;
+	}
+
+	.homepage #wrapper {
+		width: 900px;
+		max-width: calc(100% - 24px);
+		padding: 12px 0;
+	}
+
+	.homepage #nav {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		height: auto;
+		max-width: 480px;
+		margin: 0 auto;
+	}
+
+	.homepage #nav a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		width: auto;
+		height: auto;
+		min-height: 58px;
+		margin: 0;
+		padding: 5px 0 12px;
+		font-size: 1.2em;
+		line-height: 1;
+		opacity: 0.8;
+	}
+
+	.homepage #nav a.active,
+	.homepage #nav a:hover {
+		opacity: 1;
+	}
+
+	.homepage #nav a:after {
+		bottom: 0;
+	}
+
+	.homepage #nav a.active:after {
+		border-bottom-width: 6px;
+	}
+
+	.homepage #nav a span {
+		display: block;
+		position: static;
+		width: auto;
+		height: auto;
+		margin: 0;
+		background: transparent;
+		color: inherit;
+		font: 0.5em/1.2 Arial, Helvetica, sans-serif;
+		opacity: 1;
+	}
+
+	.homepage #nav a span:after {
+		display: none;
+	}
+
+	.homepage #nav a:focus-visible,
+	.homepage #main a:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: -2px;
+	}
+
+	.homepage #main > .panel {
+		padding: 14px clamp(12px, 3vw, 24px);
+		overflow-wrap: anywhere;
+	}
+
+	.homepage .profile-layout {
+		width: 100% !important; /* Override the desktop table's inline dimensions. */
+		margin-left: 0 !important;
+	}
+
+	.homepage .profile-layout img {
+		max-width: 150px;
+	}
+
+	.homepage #publication tr {
+		height: auto;
+		font-size: 0.75em;
+		line-height: 1.45;
+	}
+
+	.homepage #publication td > span:first-child {
+		padding-bottom: 0.6em;
+	}
+
+	/* Match the 0.75em reading text in About, News, and People. */
+	.homepage .contact-layout table td:nth-child(2) {
+		font-size: 0.75em !important;
+	}
+
+	.homepage #publication td > span:nth-child(3),
+	.homepage .contact-layout a[href^="mailto:"] {
+		font-size: 1em !important;
+	}
+
+	.homepage .contact-layout table tr {
+		line-height: 1.45 !important;
+	}
+
+	.homepage #footer {
+		font-size: 0.6em;
+		line-height: 1.5;
+	}
+
+	.homepage #footer ul {
+		padding: 0;
+	}
+
+	.homepage #footer li > div {
+		flex-wrap: wrap;
+	}
+}
+
+@media (max-width: 600px) {
+	.homepage #me > ul,
+	.homepage #news > ul {
+		padding-left: 1.2em !important;
+		padding-right: 0 !important;
+	}
+
+	.homepage #me > ul > li > span:first-child {
+		display: block !important;
+		width: auto !important;
+	}
+
+	.homepage #publication table,
+	.homepage #publication tbody,
+	.homepage #publication tr,
+	.homepage #publication table tr td,
+	.homepage .contact-layout,
+	.homepage .contact-layout > tbody,
+	.homepage .contact-layout > tbody > tr,
+	.homepage .contact-layout > tbody > tr > td {
+		display: block;
+		width: 100% !important;
+	}
+
+	.homepage #publication table tr td {
+		padding: 8px 0 10px;
+	}
+
+	.homepage #publication tr {
+		padding: 6px 0;
+	}
+
+	.homepage #publication td img {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		max-height: 180px;
+		object-fit: contain;
+	}
+
+	.homepage .contact-layout > tbody > tr > td {
+		padding: 0 0 12px !important;
+	}
+
+	.homepage .contact-layout table img {
+		max-width: 160px;
+		height: auto;
+	}
+}
+
+@media (max-width: 736px) {
+  #people > table td {
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  #people .image_carousel img {
+    display: block;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    margin: 0 auto 0.65em;
+  }
+  #people .image_carousel + div .family { display: block; }
+  #people .image_carousel + div {
+    line-height: 1.4 !important;
+    padding-bottom: 0.7em;
+  }
+  #people > table + table td > div {
+    padding-left: 1em !important;
+  }
+  #people > table + table td > div > span {
+    display: block;
+    margin-bottom: 0.55em;
+  }
+}

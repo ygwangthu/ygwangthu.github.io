@@ -1,0 +1,488 @@
+[
+  {
+    "ID": "member1",
+    "Given": "Xiaohan",
+    "Family": "Yuan",
+    "Year": "",
+    "Note": "",
+    "Image": "images/xhyuan.png",
+    "Link": ""
+  },
+  {
+    "ID": "member2",
+    "Given": "Binghui",
+    "Family": "Zuo",
+    "Year": "",
+    "Note": "",
+    "Image": "images/bhzuo.jpg",
+    "Link": "https://binghui-z.github.io/"
+  },
+  {
+    "ID": "member3",
+    "Given": "Zhipeng",
+    "Family": "Yu",
+    "Year": "",
+    "Note": "",
+    "Image": "images/zpyu.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member4",
+    "Given": "Yue",
+    "Family": "Yu",
+    "Year": "",
+    "Note": "",
+    "Image": "images/yyu.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member5",
+    "Given": "Yuzhou",
+    "Family": "Zheng",
+    "Year": "",
+    "Note": "",
+    "Image": "images/yzzheng.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member6",
+    "Given": "Lin",
+    "Family": "Zhou",
+    "Year": "",
+    "Note": "",
+    "Image": "images/lzhou.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member7",
+    "Given": "Zijing",
+    "Family": "Wu",
+    "Year": "",
+    "Note": "",
+    "Image": "images/zjwu.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member8",
+    "Given": "Zekai",
+    "Family": "Liu",
+    "Year": "",
+    "Note": "",
+    "Image": "images/zkliu.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member9",
+    "Given": "Ziyazhuo",
+    "Family": "Wang",
+    "Year": "",
+    "Note": "",
+    "Image": "images/zyzwang.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member10",
+    "Given": "Yiping",
+    "Family": "Li",
+    "Year": "",
+    "Note": "",
+    "Image": "images/ypli.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member11",
+    "Given": "Tianjun",
+    "Family": "Hu",
+    "Year": "",
+    "Note": "",
+    "Image": "images/tjhu.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member12",
+    "Given": "Tianqi",
+    "Family": "Ni",
+    "Year": "",
+    "Note": "",
+    "Image": "images/tqni.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member13",
+    "Given": "Lin",
+    "Family": "Tao",
+    "Year": "",
+    "Note": "",
+    "Image": "images/ltao.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member14",
+    "Given": "Jiayi",
+    "Family": "Chen",
+    "Year": "",
+    "Note": "",
+    "Image": "images/jychen.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member15",
+    "Given": "Anwei",
+    "Family": "Zhang",
+    "Year": "",
+    "Note": "",
+    "Image": "images/awzhang.jpg",
+    "Link": ""
+  },
+  {
+    "ID": "member16",
+    "Given": "Shiyin",
+    "Family": "Li",
+    "Year": "2026",
+    "Note": "Huawei",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member17",
+    "Given": "Wenqian",
+    "Family": "Sun",
+    "Year": "2026",
+    "Note": "Xiaopeng",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member18",
+    "Given": "Chen",
+    "Family": "Zhu",
+    "Year": "2026",
+    "Note": "Xiaohongshu",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member19",
+    "Given": "Zhengheng",
+    "Family": "Rui",
+    "Year": "2026",
+    "Note": "Selected Graduate, Nanjing",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member20",
+    "Given": "Jingyi",
+    "Family": "Ju",
+    "Year": "2025",
+    "Note": "Huawei",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member21",
+    "Given": "Cong",
+    "Family": "Liu",
+    "Year": "2025",
+    "Note": "TeleAI",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member22",
+    "Given": "Buzhen",
+    "Family": "Huang",
+    "Year": "2025",
+    "Note": "Tianjin U.",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member23",
+    "Given": "Zimeng",
+    "Family": "Zhao",
+    "Year": "2024",
+    "Note": "CAS, Tsingtao",
+    "Image": "",
+    "Link": "https://tneitap.github.io/"
+  },
+  {
+    "ID": "member24",
+    "Given": "Wei",
+    "Family": "Xie",
+    "Year": "2024",
+    "Note": "Selected Graduate, Hunan",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member25",
+    "Given": "Liang",
+    "Family": "Pan",
+    "Year": "2024",
+    "Note": "HongKong U.",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member26",
+    "Given": "Zhiyu",
+    "Family": "Long",
+    "Year": "2024",
+    "Note": "Tsinghua",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member27",
+    "Given": "Xiaoye",
+    "Family": "Liang",
+    "Year": "2024",
+    "Note": "Beihang U.",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member28",
+    "Given": "Yuncong",
+    "Family": "Wu",
+    "Year": "2024",
+    "Note": "HIT",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member29",
+    "Given": "Ruting",
+    "Family": "Rao",
+    "Year": "2023",
+    "Note": "Unity",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member30",
+    "Given": "Zesong",
+    "Family": "Yang",
+    "Year": "2023",
+    "Note": "Zhejiang U.",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member31",
+    "Given": "Yue",
+    "Family": "Zhang",
+    "Year": "2023",
+    "Note": "TUM",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member32",
+    "Given": "Tianshu",
+    "Family": "Zhang",
+    "Year": "2022",
+    "Note": "mihoyo",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member33",
+    "Given": "Qiaomu",
+    "Family": "Ren",
+    "Year": "2022",
+    "Note": "Alibaba",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member34",
+    "Given": "Yiming",
+    "Family": "Xie",
+    "Year": "2022",
+    "Note": "Tsinghua",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member35",
+    "Given": "Yunqi",
+    "Family": "Zhao",
+    "Year": "2022",
+    "Note": "Tsinghua",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member36",
+    "Given": "Xi",
+    "Family": "Zhao",
+    "Year": "2022",
+    "Note": "Cornell",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member37",
+    "Given": "Wenlin",
+    "Family": "Zhuang",
+    "Year": "2021",
+    "Note": "Alibaba",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member38",
+    "Given": "Zhengyi",
+    "Family": "Zhao",
+    "Year": "2021",
+    "Note": "Alibaba",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member39",
+    "Given": "Zenglan",
+    "Family": "Su",
+    "Year": "2021",
+    "Note": "Zhejiang U.",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member40",
+    "Given": "Yue",
+    "Family": "Han",
+    "Year": "2021",
+    "Note": "Zhejiang U.",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member41",
+    "Given": "Tianyao",
+    "Family": "Wang",
+    "Year": "2021",
+    "Note": "Shanghai Jiao Tong",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member42",
+    "Given": "Heng",
+    "Family": "Tan",
+    "Year": "2021",
+    "Note": "U. Lehigh",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member43",
+    "Given": "Cong",
+    "Family": "Zeng",
+    "Year": "2020",
+    "Note": "Huawei",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member44",
+    "Given": "Yinjun",
+    "Family": "Chu",
+    "Year": "2020",
+    "Note": "Baidu",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member45",
+    "Given": "Baowen",
+    "Family": "Zhang",
+    "Year": "2020",
+    "Note": "ISCAS",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member46",
+    "Given": "Yuchen",
+    "Family": "Zhang",
+    "Year": "2020",
+    "Note": "Duke",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member47",
+    "Given": "Tiankai",
+    "Family": "Hang",
+    "Year": "2020",
+    "Note": "MSRA",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member48",
+    "Given": "Bin",
+    "Family": "Yu",
+    "Year": "2020",
+    "Note": "CMCC",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member49",
+    "Given": "Peilin",
+    "Family": "Shen",
+    "Year": "2019",
+    "Note": "mei tuan",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member50",
+    "Given": "Shiyu",
+    "Family": "Zhao",
+    "Year": "2019",
+    "Note": "CCB",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member51",
+    "Given": "Keyi",
+    "Family": "Yu",
+    "Year": "2019",
+    "Note": "Pennsylvania",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member52",
+    "Given": "Yunzhi",
+    "Family": "Lin",
+    "Year": "2018",
+    "Note": "Geogia Tech",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member53",
+    "Given": "Qikai",
+    "Family": "Yang",
+    "Year": "2018",
+    "Note": "UIUC",
+    "Image": "",
+    "Link": ""
+  },
+  {
+    "ID": "member54",
+    "Given": "Tiande",
+    "Family": "Kou",
+    "Year": "2018",
+    "Note": "cambricon",
+    "Image": "",
+    "Link": ""
+  }
+]

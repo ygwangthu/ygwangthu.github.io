@@ -1,0 +1,133 @@
+[
+  {
+    "ID": "tokenhoi",
+    "Kind": "publication",
+    "Date": "2027-01",
+    "Title": "TokenHOI: Leveraging a Codebook Prior for Monocular Human-Object Interaction Reconstruction",
+    "Authors": "Zhipeng Yu, Yuzhou Zheng, and Yangang Wang",
+    "Venue": "AAAI Conference on Artificial Intelligence",
+    "Short": "AAAI",
+    "Project": "https://zhipengyu28.github.io/TokenHOI/",
+    "Image": "papers/aaai2027-tokenhoi/teaser.jpg",
+    "PaperSoon": true
+  },
+  {
+    "ID": "mm27",
+    "Kind": "news",
+    "Date": "2026-12",
+    "Title": "I accepted an invitation to serve as an Area Chair for ACM MM 2027.",
+    "Link": "https://2027.acmmm.org/",
+    "LinkText": "ACM MM 2027"
+  },
+  {
+    "ID": "xiaoshan",
+    "Kind": "news",
+    "Date": "2026-12",
+    "Title": "I accepted an invitation to teach Artificial Intelligence and 3D Vision at Xiaoshan High School in Zhejiang in 2027. The one-credit course is scheduled for 16 contact hours."
+  },
+  {
+    "ID": "exphoi",
+    "Kind": "publication",
+    "Date": "2026-12",
+    "Title": "Synthesizing Expressive Human-Object Interactions via Test-time Latent Adaptation",
+    "Authors": "Zijing Wu, Yiping Li, ZhiPeng Yu, Yuzhou Zheng, Ziyazhuo Wang, Binghui Zuo, and Yangang Wang",
+    "Venue": "Asian Conference on Computer Vision",
+    "Short": "ACCV",
+    "Link": "https://arxiv.org/abs/2611.27603",
+    "Image": "papers/accv2026-exphoi/teaser.jpg"
+  },
+  {
+    "ID": "aaai27",
+    "Kind": "news",
+    "Date": "2026-11",
+    "Title": "Our paper TokenHOI was accepted at AAAI 2027.",
+    "Link": "https://zhipengyu28.github.io/TokenHOI/",
+    "LinkText": "TokenHOI"
+  },
+  {
+    "ID": "value",
+    "Kind": "news",
+    "Date": "2026-11",
+    "Title": "My recent experience with large language models (LLMs) got me thinking about what we, as humans, bring to our work. I shared my reflections in 《人有人的价值》.",
+    "Link": "https://mp.weixin.qq.com/s/vN0wGuCXNATQJGkD7Bv5_w",
+    "LinkText": "《人有人的价值》"
+  },
+  {
+    "ID": "csig-oct",
+    "Kind": "news",
+    "Date": "2026-10",
+    "Title": "I shared my thoughts on embodied intelligence at the 21st online session of CSIG 理事荟 in 2026. For more of my thoughts on this topic, see 《具身智能应该做什么》.",
+    "Link": "https://mp.weixin.qq.com/s/iPKmiAd0hOJ_ZR5oLTx1rA",
+    "LinkText": "《具身智能应该做什么》"
+  },
+  {
+    "ID": "suzhou",
+    "Kind": "news",
+    "Date": "2026-09",
+    "Title": "I became a class mentor at the Suzhou Campus of Southeast University.",
+    "Link": "https://mp.weixin.qq.com/s/0JJIUoOGoWc0pyJ0dwQjnw",
+    "LinkText": "class mentor"
+  },
+  {
+    "ID": "exphoi-news",
+    "Kind": "news",
+    "Date": "2026-09",
+    "Title": "Our paper ExpHOI was accepted at ACCV 2026.",
+    "Link": "https://arxiv.org/abs/2611.27603",
+    "LinkText": "ExpHOI"
+  },
+  {
+    "ID": "suzhou-cadcg",
+    "Kind": "news",
+    "Date": "2026-08",
+    "Title": "I gave a talk titled “Exploring Grasping Methods for Autonomous Manipulation with Dexterous Hands” (《灵巧手自主操作的抓取方法探索》) at the Forum on Dexterous Manipulation at CAD/CG 2026 in Suzhou."
+  },
+  {
+    "ID": "graduation-2026",
+    "Kind": "news",
+    "Date": "2026-07",
+    "Title": "Congratulations to Wenqian Sun, Zhengheng Rui, Shiyin Li, and Chen Zhu on receiving their Master degrees."
+  },
+  {
+    "ID": "nanjing-ai-camp",
+    "Kind": "news",
+    "Date": "2026-07",
+    "Title": "I gave a lecture titled “How Machines See the World” (《机器如何看世界》) at the Nanjing session of the AI Exploration Camp organized by the Chinese Association of Automation."
+  },
+  {
+    "ID": "cvpr26",
+    "Kind": "news",
+    "Date": "2026-06",
+    "Title": "Two of our papers appeared at CVPR 2026: Occluded Human Body Capture with Frequency Domain Denoising Prior and MaskDexGrasp.",
+    "Link": ""
+  },
+  {
+    "ID": "jianhu",
+    "Kind": "news",
+    "Date": "2026-04",
+    "Title": "I gave a talk to students from Jiangsu Jianhu Senior High School during their visit to the Jiulonghu Campus of Southeast University.",
+    "Link": ""
+  },
+  {
+    "ID": "tinghu",
+    "Kind": "news",
+    "Date": "2026-03",
+    "Title": "I gave a talk on artificial intelligence and future technology to students from Yancheng Tinghu Senior High School during their visit to the Jiulonghu Campus of Southeast University.",
+    "Link": ""
+  },
+  {
+    "ID": "yancheng",
+    "Kind": "news",
+    "Date": "2026-03",
+    "Title": "I gave a talk to students from Yancheng Middle School in Jiangsu Province during their visit to the Jiulonghu Campus of Southeast University.",
+    "Link": ""
+  },
+  {
+    "ID": "mm26",
+    "Kind": "news",
+    "Date": "2026-01",
+    "Title": "I accepted an invitation to serve as an Area Chair for ACM MM 2026.",
+    "Link": "https://2026.acmmm.org/",
+    "LinkText": "ACM MM 2026"
+  }
+]

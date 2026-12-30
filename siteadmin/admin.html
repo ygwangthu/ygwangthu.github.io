@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>个人主页管理</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1090px;padding:24px 4vw 80px;background:#f6f6f3;color:#242923;font:15px/1.65 system-ui,sans-serif}nav,header,.line{display:flex;gap:15px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:18px}header b{font: bold 23px Georgia}a{color:#a54a00;text-decoration:none}a:hover{text-decoration:underline}section{margin-top:28px;background:white;border:1px solid #e2e2dd;border-radius:12px;padding:22px}h2{margin:0 0 12px;font-size:20px}small,summary,p{color:#63685f}input,button,textarea,select{font:inherit;padding:8px 12px;border:1px solid #ccc;border-radius:6px;background:white;color:inherit;max-width:100%}button{cursor:pointer}button.primary{background:#ad4900;border-color:#ad4900;color:white}label{display:block;margin:14px 0}label input,textarea{display:block;width:100%}.line label{flex:1;min-width:150px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:25px 0;gap:10px}.metrics b{display:block;font:32px Georgia}.scroll{overflow:auto;max-height:480px}table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;white-space:nowrap}th,td{padding:9px;border-bottom:1px solid #eee}th{position:sticky;top:0;background:#faf9f6}#delete{color:#ad271d;margin-left:auto}article{border-top:1px solid #eee;padding:12px 0}article a{margin-right:12px}
+
+body{max-width:1400px;padding:18px 3.5vw 60px;background:#f4f6fa;color:#172940;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+header{border-color:#dae2ec;padding:1px 0 19px;gap:14px}
+header b{font:700 23px "Segoe UI",sans-serif;letter-spacing:-.9px}
+header b span,a,.metrics>div:first-child b{color:#2454eb}
+header strong,small,p,#info{color:#5d7089}
+header nav{margin-left:auto;font-size:14px}
+header small{font-size:13px}
+section,.metrics>div,.box{background:white;border:1px solid #dfe6ef;border-radius:16px;padding:20px;min-width:0}
+button,input,textarea,select,.step{background:white;border:1px solid #d8e1ed;border-radius:9px;color:#172940;padding:8px 13px}
+button.primary{background:#2454eb;border-color:#2454eb;color:white}
+button:hover,.step:hover{background:#edf2ff;color:#214dd9;text-decoration:none}
+.period,.controls,.mapbar,.filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.period{justify-content:space-between;margin:25px 0 16px}
+.period h1{margin:0;font-size:clamp(21px,2vw,29px);font-weight:700;letter-spacing:.2px}
+.controls{gap:7px}.tabs{display:flex;background:#e6ebf4;padding:4px;gap:2px;border-radius:12px}
+.tabs a{padding:5px 14px;color:#24364e;border-radius:9px;white-space:nowrap}
+.tabs .on{background:white;box-shadow:0 2px 7px #1a35561c;color:#234fdd;font-weight:700}
+.step{padding:7px 12px}.disabled{opacity:.45}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 14px}
+.metrics b{font:700 clamp(24px,2.5vw,35px)/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:3px 0}
+.metrics small,.box small{font-size:14px}
+.notice{color:#a54f07;margin:12px 0}
+.geo{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(280px,1fr);gap:16px;margin-top:16px}
+.mapbar{min-height:36px;gap:5px;margin-bottom:12px}
+.mapbar strong{margin-right:auto;font-size:18px}
+.mapbar button{padding:4px 10px;font-size:14px}
+#map{display:block;width:100%;aspect-ratio:2/1;background:#f6f9fc;border-radius:11px;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+#map circle{cursor:pointer;fill:#00a67e;fill-opacity:.77;stroke:white;stroke-width:1.3;vector-effect:non-scaling-stroke}
+#map circle:hover,#map .active{fill:#144bea;fill-opacity:1}
+#info{display:block;font-size:13px;margin-top:10px}
+.ranking{display:flex;flex-direction:column}
+#places{overflow:auto;flex:1 1 0;height:0}
+#places button{width:100%;border:0;border-radius:0;border-bottom:1px solid #ebeff5;display:flex;gap:12px;text-align:left;justify-content:space-between;font-size:14px;padding:10px 5px;overflow-wrap:anywhere}
+#places button:hover,#places .active{background:#eef4fc}
+#places b{color:#007f5b;flex:none}
+.filter{margin:8px 0 14px}.filter h2{margin:0 auto 0 0}.filter input{min-width:0}
+th{background:#f5f8fc}
+@media(max-width:920px){.geo{grid-template-columns:1fr}#places{flex:auto;height:190px}.metrics{grid-template-columns:1fr 1fr}header nav{margin-left:0}header small{width:100%}}
+@media(max-width:600px){.metrics,.geo{gap:8px}.metrics>div,.box,section{padding:12px;border-radius:12px}.tabs a{padding:5px 10px}.metrics b{font-size:22px}.metrics small{font-size:12px}.controls{width:100%}.tabs{flex-basis:100%;justify-content:space-between}#map{aspect-ratio:1.7}.mapbar button{padding:4px 6px}.filter h2{width:100%}.filter input{flex:1;width:140px}header{gap:8px}.period{margin-top:16px}.ranking{display:block}}
+</style>
+<header><b><span>Yangang</span> Wang</b><strong>{{if .People}}人员管理{{else}}网站流量{{end}}</strong><nav><a href="/traffic/">访问统计</a><a href="?kind=news#content">写新闻</a><a href="?kind=publication#content">添加论文</a><a href="?kind=people">人员管理</a><a href="/" target="_blank">查看主页 ↗</a></nav>{{with .Report}}<small>北京时间 {{.Updated}} 更新</small>{{end}}</header>
+{{with .Report}}
+<div class="period"><h1>{{.Start}}{{if ne .Start .End}} 至 {{.End}}{{end}}</h1>
+<form class="controls" id="calendar">
+<div class="tabs">
+<a class="{{if eq .Period "day"}}on{{end}}" href="?days=day&amp;date={{.Date}}&amp;ip={{.Search}}">日</a>
+<a class="{{if eq .Period "week"}}on{{end}}" href="?days=week&amp;date={{.Date}}&amp;ip={{.Search}}">周</a>
+<a class="{{if eq .Period "month"}}on{{end}}" href="?days=month&amp;date={{.Date}}&amp;ip={{.Search}}">月</a>
+<a class="{{if eq .Period "7"}}on{{end}}" href="?days=7&amp;date={{.Date}}&amp;ip={{.Search}}">近7天</a>
+<a class="{{if eq .Period "30"}}on{{end}}" href="?days=30&amp;date={{.Date}}&amp;ip={{.Search}}">近30天</a>
+
+</div>
+<a class="step" aria-label="上一时段" href="?days={{.Period}}&amp;date={{.Prev}}&amp;ip={{.Search}}">‹</a>
+<input type="hidden" name="days" value="{{.Period}}"><input type="hidden" name="ip" value="{{.Search}}">
+<input type="date" name="date" aria-label="选择日期" max="{{.Today}}" value="{{.Date}}">
+{{if .Next}}<a class="step" aria-label="下一时段" href="?days={{.Period}}&amp;date={{.Next}}&amp;ip={{.Search}}">›</a>{{else}}<span class="step disabled">›</span>{{end}}
+<a class="step" href="?days=day&amp;ip={{.Search}}">今天</a>
+</form></div>
+<div class="metrics">
+<div>独立访客 IP<b>{{count .Unique}}</b><small>所选时段内去重</small></div>
+<div>页面请求<b>{{count .Views}}</b><small>另有 {{count .Downloads}} 次 PDF 请求</small></div>
+<div>页面和 PDF 下行流量<b>{{.Volume}}</b><small>不含图片、字体等资源</small></div>
+<div>已排除的自动化请求<b>{{count .Bots}}</b><small>浏览器特征 {{count .Signature}} · 其他 {{count .OtherBots}}</small></div>
+</div>
+{{if and .First (lt .Start .First)}}<div class="notice">最早记录始于 {{.First}}，此前的访问未计入。</div>{{end}}
+<div class="geo"><div class="box">
+<div class="mapbar"><strong>地区分布</strong><button id="world">全球</button><button id="asia">东亚</button><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button></div>
+<svg id="map" viewBox="0 0 360 180" role="img" aria-label="访问来源地图，可拖动及缩放"></svg>
+<output id="info">已定位 {{count .Located}} / {{count .Matched}} 个 IP，覆盖 {{len .Spots}} 个地区。点击圆点或地区查看详情。</output>
+</div><div class="box ranking"><div class="mapbar"><strong>地区排名</strong><small>{{count .Located}} 个 IP</small></div>
+<div id="places" aria-label="按独立 IP 数排列的地区">{{range .Spots}}<button data-x="{{.Lon}}" data-y="{{.Lat}}" data-views="{{.Views}}" data-pdf="{{.Downloads}}"><span>{{.Place}}</span><b>{{.IPs}}</b></button>{{else}}暂无可定位的访问{{end}}</div></div>
+</div>
+<script defer src="/traffic/map.js"></script>
+<section><form class="filter"><h2>访问明细</h2><input type="hidden" name="days" value="{{.Period}}"><input type="hidden" name="date" value="{{.Date}}"><input name="ip" placeholder="筛选 IP 或地区" value="{{.Search}}"><button>查询</button>{{if .Search}}<a href="?days={{.Period}}&amp;date={{.Date}}">清除</a>{{end}}</form>
+<div class="scroll"><table><thead><tr><th>最近访问 · 北京时间</th><th>IP 地址</th><th>估计地区</th><th>页面</th><th>PDF</th><th>最近路径</th></tr></thead><tbody>
+{{range .Rows}}<tr><td>{{.Last}}</td><td>{{.IP}}</td><td>{{.Place}}</td><td>{{.Views}}</td><td>{{.Downloads}}</td><td>{{.Path}}</td></tr>{{else}}<tr><td colspan="6">暂无匹配的访问记录</td></tr>{{end}}</tbody></table></div>
+<small>筛选只影响地图、排名和明细。底图来自 Natural Earth，IP 位置为估计值。明细最多显示最近 500 个匹配 IP。含模块加载，IP 数不等于人数。{{if .DB}}<a href="https://db-ip.com" rel="noreferrer">IP Geolocation by DB-IP</a> · {{.DB}}{{else}}离线地址库未加载{{end}}</small></section>{{end}}
+{{with .People}}
+<section id="person">
+<div class="line"><a href="?kind=people">＋ 添加在校生</a><a href="?kind=people&alumni=1">＋ 添加校友</a><a href="/#people" target="_blank">查看人员页 ↗</a></div>
+{{if $.Saved}}<p role="status">名单已更新并发布。</p>{{end}}
+<h2 style="margin-top:1em">{{if .Edit.ID}}{{.Edit.Given}} {{.Edit.Family}} · {{if .Graduate}}校友信息{{else}}在校生信息{{end}}{{else}}新增{{if .Graduate}}校友{{else}}在校生{{end}}{{end}}</h2>
+<form method="post" enctype="multipart/form-data" action="/traffic/?kind=people">
+<input type="hidden" name="id" value="{{.Edit.ID}}"><input type="hidden" name="role" value="{{if .Graduate}}alumni{{else}}student{{end}}">
+<div class="line"><label>名 · Given name<input name="given" required value="{{.Edit.Given}}" placeholder="Zhengheng"></label><label>姓 · Family name<input name="family" required value="{{.Edit.Family}}" placeholder="Rui"></label></div>
+{{if .Graduate}}
+<div class="line"><label>毕业年份<input name="year" required pattern="[12][0-9]{3}" inputmode="numeric" value="{{.Edit.Year}}"></label><label style="flex:3">毕业去向或备注（不加括号）<input name="note" required value="{{.Edit.Note}}" placeholder="Huawei"></label></div>
+<small>校友不显示照片。保存后将按毕业年份归档，并从在校生名单移出。</small>
+{{else}}
+<label>照片 · 建议 3:4，JPG / PNG / WebP，小于 4 MB{{if .Edit.Image}}，留空保留原图{{end}}<input type="file" name="portrait" accept="image/jpeg,image/png,image/webp" {{if not .Edit.Image}}required{{end}}></label>
+{{end}}
+<label>个人主页（选填）<input type="url" name="link" value="{{.Edit.Link}}"></label>
+<div class="line"><button class="primary" name="action" value="publish">{{if .Graduate}}发布到校友名单{{else}}发布到在校生名单{{end}}</button>
+{{if .Edit.ID}}<a href="?kind=people">取消</a><button id="delete" type="submit" name="action" value="delete" formnovalidate>删除人员</button>{{end}}</div>
+</form></section>
+<section><h2>在校研究生</h2>{{range .Students}}{{range .}}<article class="line"><b>{{.Given}} {{.Family}}</b><a style="margin-left:auto" href="?kind=people&edit={{.ID}}#person">编辑</a><a href="?kind=people&edit={{.ID}}&alumni=1#person">转为校友</a></article>{{end}}{{else}}暂无在校生{{end}}</section>
+<section><h2>校友</h2>{{range .Alumni}}<h3>{{.Year}}</h3>{{range .Rows}}{{range .}}<article class="line"><b>{{.Given}} {{.Family}}</b><small>{{.Note}}</small><a style="margin-left:auto" href="?kind=people&edit={{.ID}}#person">编辑</a><a href="?kind=people&edit={{.ID}}&student=1#person">转为在校生</a></article>{{end}}{{end}}{{end}}</section>
+{{else}}
+<section id="content">{{if .Saved}}<p>已保存。<a href="/#news" target="_blank">查看新闻 ↗</a>　<a href="/#publication" target="_blank">查看论文 ↗</a></p>{{end}}
+{{with .Edit}}{{$paper := eq .Kind "publication"}}
+<h2>{{if .ID}}编辑{{else}}新增{{end}}{{if $paper}}论文{{else}}新闻{{end}}</h2>
+<form id="editor" method="post" enctype="multipart/form-data" action="/traffic/">
+<input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="kind" value="{{if $paper}}publication{{else}}news{{end}}">
+{{if $paper}}<div class="line"><input id="doi" placeholder="DOI 或 doi.org 链接"><button id="lookup" type="button">从 Crossref 填入</button><small id="status"></small></div>{{end}}
+<label>年月（如 2026-12，也可只写年份）<input type="text" pattern="[12][0-9]{3}(-(0[1-9]|1[012]))?" name="date" required value="{{.Date}}"></label>
+<label>{{if $paper}}论文标题{{else}}英文新闻正文{{end}}<textarea name="title" required rows="3" maxlength="3000">{{.Title}}</textarea></label>
+{{if $paper}}<label>作者（自动加粗 Yangang Wang）<input name="authors" value="{{.Authors}}" required></label>
+<div class="line"><label>会议或期刊全称<input name="venue" value="{{.Venue}}" required></label><label>简称<input name="short" value="{{.Short}}"></label></div>
+<label><input style="width:auto;display:inline" type="checkbox" name="paperSoon" {{if .PaperSoon}}checked{{end}}> 暂无论文链接时显示 Paper [coming soon]</label>
+<label>项目主页<input name="project" type="url" value="{{.Project}}"></label>
+<label>代码链接<input name="code" type="url" value="{{.Code}}"></label>
+<label>配图 · JPG / PNG / WebP，建议小于 4 MB{{if .Image}}，留空保留原图{{end}}<input name="image" type="file" accept="image/jpeg,image/webp,image/png"></label>{{end}}
+<label>{{if $paper}}论文{{else}}相关{{end}}链接（选填）<input name="link" type="url" value="{{.Link}}"></label>
+{{if not $paper}}<label>链接文字（填写链接时，请从正文中复制标题或会议名）<input name="linkText" value="{{.LinkText}}" placeholder="例如 ACM Multimedia 2027"></label>{{end}}
+<div class="line"><button class="primary" name="action" value="publish">发布到主页</button><button name="action" value="draft">{{if and .ID (not .Draft)}}撤下并存为草稿{{else}}保存草稿{{end}}</button>{{if .ID}}<button id="delete" name="action" value="delete" formnovalidate>删除</button>{{end}}</div></form>{{end}}</section>
+<section><h2>后台添加的内容</h2>{{range .Entries}}<article><a href="?edit={{.ID}}#content">编辑</a><small>{{.Date}} · {{if .Draft}}草稿{{else}}已发布{{end}}</small>　{{.Title}}</article>{{else}}<p>暂无新增内容。旧版新闻和论文保留在原页面。</p>{{end}}</section>
+{{end}}
+<script src="/traffic/import.js"></script></html>

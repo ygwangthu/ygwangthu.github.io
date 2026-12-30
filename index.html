@@ -4,37 +4,15 @@
     <meta charset="utf-8" />
 	<title>Yangang Wang (王雁刚) &ndash; Homepage</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="images/logo.ico" type="image/x-icon" />
-    <link href="assets/css/main.css?v=1.0" rel="stylesheet">
-    <link href="assets/css/font-awesome.min.css" rel="stylesheet">
-    <link rel="preload" href="assets/css/fonts.css" as="style" onload="this.rel='stylesheet'">
-
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/jquery.lazy.min.js"></script>
-
-    <script>
-		var _hmt = _hmt || [];
-        (function() {
-            function loadBaiduStatistics() {
-                setTimeout(function() {
-                    var hm = document.createElement("script");
-                    hm.src = "https://hm.baidu.com/hm.js?d2541465b5d042fd9c2fb908060bd5a5";
-                    hm.async = true;
-                    document.body.appendChild(hm);
-                }, 2000);
-            }
-
-            if (document.readyState === "complete" || document.readyState === "interactive") {
-                loadBaiduStatistics();
-            } else {
-                document.addEventListener("DOMContentLoaded", loadBaiduStatistics);
-            }
-        })();
-	</script>
+    <link rel="icon" href="images/home-icon.png" type="image/png">
+    <link rel="preload" href="assets/fonts/Bitter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/Exo2.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="assets/css/main.css?v=1.5" rel="stylesheet">
+    <link href="assets/css/home-fonts.css" rel="stylesheet">
+    <script defer src="assets/js/home.js"></script>
 </head>
 
-<body class="is-preload">
+<body class="homepage">
 	<!-- Wrapper-->
 	<div id="wrapper">
 
@@ -56,10 +34,10 @@
                     Yangang Wang&nbsp;<div style="font-family:'Noto Serif SC', 'Microsoft YaHei', Arial;display:inline-block;color:#000">王雁刚</div><div style="display:inline-block;font-size:0.65em;vertical-align:super;padding-left:0.2em"><a target="_blank" href="https://en.wikipedia.org/wiki/Chinese_characters" title="What's this?"><i class="fa fa-question-circle"></i></a></div>
                 </div>
                 <hr style="height:5px;border:none;margin-top: 0;border-bottom:1px solid #dedddd;"/>
-				<table border="0" style="width:95%;border-collapse:collapse;margin-left:1.5em">
+				<table class="profile-layout" border="0" style="width:95%;border-collapse:collapse;margin-left:1.5em">
 				    <tr>
 					    <td style="width:20%;vertical-align:middle;text-align:center;padding-top:0.2em">
-							<div class="image_carousel"><img class="lazy" width="100%" data-src="images/me.jpg" loading="lazy"></div>
+							<div class="image_carousel"><img class="lazy" width="100%" src="images/me.jpg" style="aspect-ratio:477/637" fetchpriority="high"></div>
 						</td>
 					    <td style="width:80%;vertical-align:middle;text-align:center;padding-left:1em;line-height:1.3em;padding-top:0.4em;font-size:0.9em;">
                             <div style="font-weight:bold">Full Professor <br /></div>
@@ -91,7 +69,7 @@
                         <li style="color:#EB7500;font-size:1em;font-family:Arial;padding-bottom:0.5em"><i class="fa fa-hand-o-right"></i> Body shape reconstruction, simulation and control</li>
                         <li style="color:#EB7500;font-size:1em;font-family:Arial;padding-bottom:0.5em"><i class="fa fa-hand-o-right"></i> Tiny motion or vibration sensing, measurement and analysis</li>
                     </ul>
-                    <div style="text-indent:2em;">He serves as an area chair for ACM MM2024-2025 and has been a program committee member of AAAI2019-2022, Chinagraph2020-2022 and CICAI2022. He is also a reviewer for journals and conferences such as Nature Computational Science / TVCG / TPAMI / SIGGRAPH / CVPR / ICCV / NeurIPS, etc.</div>
+                    <div style="text-indent:2em;">He has been selected as an Area Chair for ACM Multimedia 2024&ndash;2027 and has been a program committee member of AAAI2019-2022, Chinagraph2020-2022 and CICAI2022. He is also a reviewer for journals and conferences such as Nature Computational Science / TVCG / TPAMI / SIGGRAPH / CVPR / ICCV / NeurIPS, etc.</div>
                 </div>           
 				<hr style="height:1px;border:none;border-top:1px solid #dedddd;"/> 
 				<header>Background</header>
@@ -113,7 +91,7 @@
                         </td>
                         <td class="mobilehide" style="width:18%;border-left:1px solid #dedddd;vertical-align:middle;padding-left:0.5em">
                             <a target="_blank" href="https://www.seu.edu.cn/english/" title="Southeast home">
-                                <img class="lazy" width="100%" data-src="images/seu_logo.png" loading="lazy"/>
+                                <img class="lazy" width="100%" src="images/seu_logo.png" loading="lazy"/>
                             </a>
                         </td>
                     </tr>
@@ -121,10 +99,10 @@
 			</article>
 
 			<!-- contact -->
-            <article id="contact" class="panel" style="padding:0.5em auto">
+            <article id="contact" class="panel" style="display:none;padding:0.5em auto">
                 <header>Contact</header>
                 <hr style="height:1px;border:none;border-top:1px solid #dedddd;"/>
-                <table border="0" style="margin-top:0.5em;margin-bottom:0.5em;text-align:left;border-collapse:collapse;width:100%">
+                <table class="contact-layout" border="0" style="margin-top:0.5em;margin-bottom:0.5em;text-align:left;border-collapse:collapse;width:100%">
                     <tr>
                         <td style="width:30%;padding-right:1em;padding-left:0.5em">
                             <table border="0" style="margin:0em 0em;text-align:left;vertical-align:top;border-collapse:collapse;width:100%;">
@@ -183,24 +161,10 @@
 		<div id="footer">
             <ul style="list-style: none;"> 
                 <li>&copy; 2017 - <span id="curdate"></span>. Dr. <a href="" style="color:#EB7500;text-decoration:none;">Yangang Wang</a>. All Rights Reserved. </li>
-                <li><div style="display: flex;justify-content: center;align-items: center;"><img src="images/beian.png">&nbsp;<a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=32011502011122" style="color:rgba(255, 255, 255, 0.45);text-decoration:none;">苏公网安备 32011502011122号</a>&nbsp;&nbsp;&nbsp;<a target="_blank" href="http://beian.miit.gov.cn/" style="color:rgba(255, 255, 255, 0.45);text-decoration:none;">京ICP备20006779号</a></div></li>
+                <li><div style="display: flex;justify-content: center;align-items: center;"><img src="images/beian.png" loading="lazy">&nbsp;<a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=32011502011122" style="color:rgba(255, 255, 255, 0.45);text-decoration:none;">苏公网安备 32011502011122号</a>&nbsp;&nbsp;&nbsp;<a target="_blank" href="http://beian.miit.gov.cn/" style="color:rgba(255, 255, 255, 0.45);text-decoration:none;">京ICP备20006779号</a></div></li>
 			</ul>
 		</div>
     </div>
-
-    <script src="assets/js/main.js?v=20250817"></script>
-    <script>
-		$(function() {
-			$('.lazy').Lazy({
-                effect : "fadeIn"
-            });
-		});
-
-        (function() {
-            var date = new Date()
-            document.getElementById('curdate').textContent = date.getFullYear()
-        })();
-	</script>
 
     <svg style="display:none;">
     <symbol id="icon-bilibili" viewBox="0 0 1024 1024">
@@ -215,9 +179,5 @@
     </symbol>
     </svg>
 
-    <!-- Cloudflare Web Analytics -->
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "980c50e44ba348baa5c488e7b78c8a27"}'>
-    </script>
-    <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
